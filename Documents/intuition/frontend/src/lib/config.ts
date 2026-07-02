@@ -1,6 +1,6 @@
 import { http, createConfig } from "wagmi";
 import { defineChain } from "viem";
-import { injected } from "wagmi/connectors";
+import { metaMask, injected } from "wagmi/connectors";
 
 export const intuitionTestnet = defineChain({
   id: 13579,
@@ -19,7 +19,7 @@ export const intuitionTestnet = defineChain({
 
 export const wagmiConfig = createConfig({
   chains: [intuitionTestnet],
-  connectors: [injected()],
+  connectors: [metaMask(), injected()],
   transports: { [intuitionTestnet.id]: http() },
 });
 

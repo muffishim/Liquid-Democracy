@@ -46,10 +46,13 @@ function AppInner() {
             </div>
           ) : (
             <button
-              onClick={() => connect({ connector: connectors[0] })}
+              onClick={() => {
+                const mm = connectors.find((c) => c.name === "MetaMask") ?? connectors[0];
+                connect({ connector: mm });
+              }}
               style={{ ...smallBtnStyle, background: "#6366f1" }}
             >
-              Connect wallet
+              Connect MetaMask
             </button>
           )}
         </div>
